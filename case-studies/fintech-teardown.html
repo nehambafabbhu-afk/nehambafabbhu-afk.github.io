@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinTech Product Teardown – Onboarding UX, Trust Signals & Retention Case Study by Neha.">
+  <title>FinTech Product Teardown | Neha – APM Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --green: #0d9488;
+      --green-dark: #0f766e;
+      --green-tint: #f0fdfa;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.68;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(920px, 90%); margin: auto; }
+
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav {
+      min-height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--green); }
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-link:hover { color: var(--navy); }
+
+    .hero {
+      padding: 64px 0 48px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--green-tint);
+      color: var(--green-dark);
+      border: 1px solid #99f6e4;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(28px, 4.8vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.9px;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 740px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .meta-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .meta-box span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .meta-box strong {
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    main { padding: 48px 0 72px; }
+    .section-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .section-block h2 {
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+    }
+    .section-block h3 {
+      color: var(--navy);
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 18px 0 6px;
+    }
+    .section-block p {
+      color: var(--text);
+      font-size: 15.5px;
+      margin-bottom: 12px;
+    }
+    .section-block ul, .section-block ol {
+      margin-left: 20px;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .section-block li { margin-bottom: 8px; }
+
+    .callout {
+      background: var(--green-tint);
+      border-left: 4px solid var(--green);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .cta-box h3 { font-size: 20px; margin-bottom: 4px; }
+    .cta-box p { color: #cbd5e1; font-size: 14.5px; }
+    .btn {
+      background: var(--green);
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn:hover { background: var(--green-dark); }
+
+    footer {
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 40px 0 36px; }
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-block { padding: 20px; }
+      .cta-box { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="../index.html">NEHA<span>.</span></a>
+    <a class="back-link" href="../index.html#projects">← Back to Portfolio</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div class="badge">Product Teardown • FinTech</div>
+    <h1>FinTech Product Teardown: Reducing Onboarding Drop-Off & Building First-Time User Trust</h1>
+    <p class="subtitle">
+      An end-to-end UX and product funnel teardown examining where new retail users abandon digital wealth & savings apps during KYC, bank linking, and first transaction setup—and how targeted product interventions solve them.
+    </p>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span>Role</span>
+        <strong>Independent PM Teardown</strong>
+      </div>
+      <div class="meta-box">
+        <span>Domain</span>
+        <strong>Consumer FinTech</strong>
+      </div>
+      <div class="meta-box">
+        <span>Focus Areas</span>
+        <strong>Onboarding, KYC & Trust UX</strong>
+      </div>
+      <div class="meta-box">
+        <span>North Star Metric</span>
+        <strong>D7 Activated Users (%)</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <div class="section-block">
+      <h2>1. Problem Context & User Personas</h2>
+      <p>
+        Consumer FinTech platforms acquire high volumes of Tier-1 and Tier-2 first-time digital investors through referrals and performance marketing, yet industry funnels consistently see steep drop-offs between app install and first completed financial action.
+      </p>
+      <div class="callout">
+        <strong>Core Hypothesis:</strong> New FinTech users rarely drop off because of UI aesthetics—they drop off due to <em>compliance anxiety</em> (sharing PAN/Aadhaar/bank details upfront before experiencing value) and <em>decision paralysis</em> immediately after KYC approval.
+      </div>
+      <h3>Primary Target Segments</h3>
+      <ul>
+        <li><strong>The Cautious Salaried Beginner (Age 22–28):</strong> Wants to start small automated savings or investments, fears hidden charges or lock-in rules, and abandons flows that ask for bank mandates too early.</li>
+        <li><strong>The Tier-2/3 Mobile-First User (Age 25–35):</strong> Comfortable with UPI, prefers clear vernacular/plain-English explanations over financial jargon, and needs instant status reassurance during KYC verification.</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <h2>2. End-to-End Funnel & Friction Audit</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Funnel Stage</th>
+              <th>Current User Experience</th>
+              <th>Observed Friction</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Sign-Up & Discovery</strong></td>
+              <td>Immediate OTP login followed by mandatory PAN/KYC wall before exploring products.</td>
+              <td>Zero value preview; users cannot browse returns, calculators, or safety credentials first.</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>2. Digital KYC & Bank Link</strong></td>
+              <td>Multi-step document upload + penny-drop bank verification with vague error messages.</td>
+              <td>Name-mismatch errors or slow DigiLocker redirects cause dead-end abandonment.</td>
+              <td>Critical</td>
+            </tr>
+            <tr>
+              <td><strong>3. Post-KYC Home Screen</strong></td>
+              <td>Dense dashboard displaying dozens of financial instruments and technical metrics.</td>
+              <td>Choice overload; users close the app without initiating a first transaction.</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>4. First Payment / Mandate</strong></td>
+              <td>AutoPay / UPI mandate prompt with high default cap amounts.</td>
+              <td>Users mistake maximum mandate limit for immediate debit and cancel at payment.</td>
+              <td>Medium</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>3. Prioritised Product Opportunities (RICE Framework)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proposed Feature</th>
+              <th>Reach</th>
+              <th>Impact</th>
+              <th>Confidence</th>
+              <th>Effort</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Explore-Before-KYC Sandbox Mode</strong><br>Let users simulate goals and view regulated partner badges before submitting PAN.</td>
+              <td>High</td>
+              <td>High</td>
+              <td>85%</td>
+              <td>Low</td>
+              <td><strong>P0</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. Smart KYC Recovery & Progress Tracker</strong><br>Auto-detect PAN/bank name mismatches and offer instant UPI reverse-penny-drop fallback.</td>
+              <td>High</td>
+              <td>High</td>
+              <td>90%</td>
+              <td>Medium</td>
+              <td><strong>P0</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3. Plain-Language Mandate Explainer Card</strong><br>Clarify "₹0 debited today; pause anytime" right above the UPI AutoPay CTA.</td>
+              <td>Medium</td>
+              <td>High</td>
+              <td>80%</td>
+              <td>Low</td>
+              <td><strong>P1</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2>4. Success Metrics & Experimentation Plan</h2>
+      <ul>
+        <li><strong>Primary Metric:</strong> KYC-to-First-Transaction Conversion Rate within 7 days of sign-up (+12–15% target lift via A/B test).</li>
+        <li><strong>Secondary Funnel Metrics:</strong> KYC completion rate, bank-linking retry recovery rate, and time-to-first-transaction.</li>
+        <li><strong>Guardrail Metrics:</strong> Support ticket volume around mandates/refunds and D30 cancellation rate (ensuring higher conversion does not increase buyer remorse).</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3>Want to discuss this teardown?</h3>
+        <p>I'd love to walk through the user flows, wireframes, and metric trade-offs in detail.</p>
+      </div>
+      <a class="btn" href="mailto:nehabuildsai@gmail.com">nehabuildsai@gmail.com</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Neha | Associate Product Manager Portfolio
+</footer>
+
+</body>
+</html>
