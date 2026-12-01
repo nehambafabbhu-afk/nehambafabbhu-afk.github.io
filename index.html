@@ -1,1 +1,341 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Neha's Associate Product Manager portfolio featuring product case studies, experience, education and skills.">
+  <title>Neha | Associate Product Manager Portfolio</title>
+  <style>
+    :root {
+      --navy: #172b4d;
+      --green: #18866b;
+      --text: #344054;
+      --muted: #667085;
+      --bg: #f7f9fc;
+      --white: #ffffff;
+      --border: #e5eaf0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: auto; }
+
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .logo span { color: var(--green); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
+    .nav-links a:hover { color: var(--green); }
+
+    .hero { padding: 90px 0 75px; background: var(--white); }
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.12;
+      margin: 18px 0;
+      max-width: 800px;
+    }
+    .hero p { max-width: 690px; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--green);
+    }
+    .primary { background: var(--green); color: white; }
+    .secondary { color: var(--green); background: white; }
+    .btn:hover { opacity: .86; }
+
+    section { padding: 68px 0; }
+    .section-title { color: var(--navy); font-size: 30px; margin-bottom: 8px; }
+    .section-intro { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+    .white-section { background: var(--white); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 24px;
+    }
+    .card h3 { color: var(--navy); margin-bottom: 8px; font-size: 19px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .tag {
+      display: inline-block;
+      background: #eaf5f1;
+      color: #176b56;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin: 12px 5px 0 0;
+    }
+    .timeline { display: grid; gap: 16px; }
+    .timeline .card { border-left: 4px solid var(--green); }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+    .contact-box {
+      background: var(--navy);
+      color: white;
+      border-radius: 16px;
+      padding: 35px;
+    }
+    .contact-box h2 { font-size: 28px; margin-bottom: 10px; }
+    .contact-box p { color: #dce5f1; }
+    .contact-box a { color: white; text-decoration: underline; }
+    footer { padding: 25px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 700px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .nav-links { gap: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      section { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">NEHA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Associate Product Manager Portfolio</div>
+      <h1>Building products around real user problems.</h1>
+      <p>
+        Hi, I'm Neha — an MBA Food & Agri-Business student interested in
+        Product Management, FinTech and AgriTech. I enjoy understanding
+        user needs, structuring problems and working with teams to build
+        useful product experiences.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my work</a>
+        <a class="btn secondary" href="#contact">Connect with me</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="white-section" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-intro">
+        I am building my career at the intersection of business, technology
+        and user experience. My interests include product discovery,
+        user research, product documentation, prioritisation and analytics.
+      </p>
+      <div class="card">
+        <h3>My product management interests</h3>
+        <p>
+          Understanding customer problems, converting insights into
+          product requirements, collaborating across functions and
+          measuring whether a solution creates value.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <p class="section-intro">My academic background.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>MBA – Food & Agri-Business</h3>
+          <p>Institute of Agricultural Sciences, Banaras Hindu University (BHU)</p>
+          <span class="tag">Expected graduation: 2027</span>
+        </div>
+        <div class="card">
+          <h3>Bachelor's Degree in Agriculture</h3>
+          <p>CSK Himachal Pradesh Krishi Vishvavidyalaya, Palampur</p>
+          <span class="tag">Agriculture background</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white-section" id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-intro">
+        Internship experience across product management, digital marketing
+        and business operations.
+      </p>
+      <div class="timeline">
+        <div class="card">
+          <h3>Product Management Intern – Labdox</h3>
+          <p>
+            Worked on PRDs, SRS documents, user stories and acceptance
+            criteria. Used Jira to organise backlogs, track tasks and
+            support Agile Scrum workflows with development and design teams.
+          </p>
+          <span class="tag">Product Documentation</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Agile</span>
+        </div>
+        <div class="card">
+          <h3>Digital Marketing Intern – BigHaat</h3>
+          <p>
+            Worked with the Native team on farmer engagement campaigns
+            across CRM channels, including WhatsApp, RCS, push notifications
+            and in-app communication. Used analytics to review campaign
+            performance.
+          </p>
+          <span class="tag">CRM</span>
+          <span class="tag">Google Analytics</span>
+          <span class="tag">Netcore</span>
+        </div>
+        <div class="card">
+          <h3>Operations / Marketing Internship – FMC</h3>
+          <p>
+            Gained field exposure through retailer interactions,
+            product communication and coordination with the FMC team.
+          </p>
+          <span class="tag">Marketing</span>
+          <span class="tag">Business Operations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Case Studies</h2>
+      <p class="section-intro">
+        Independent product analyses and practical work demonstrating
+        my approach to product thinking and problem-solving.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Groww – Improving First Investment Conversion</h3>
+          <p>
+            An independent FinTech case study exploring how a beginner-focused
+            guided investment experience could help users move from completed
+            KYC to their first mutual fund investment.
+          </p>
+          <span class="tag">FinTech</span>
+          <span class="tag">User Journey</span>
+          <span class="tag">MVP</span>
+          <p style="margin-top:16px"><strong>Independent case study – not affiliated with Groww.</strong></p>
+        </div>
+        <div class="card">
+          <h3>BigHaat – Improving Farmer Engagement</h3>
+          <p>
+            Practical internship work exploring CRM campaigns, farmer
+            communication, channel performance and engagement measurement.
+          </p>
+          <span class="tag">AgriTech</span>
+          <span class="tag">CRM</span>
+          <span class="tag">Analytics</span>
+          <p style="margin-top:16px"><strong>Internship project experience.</strong></p>
+        </div>
+        <div class="card">
+          <h3>FinTech Product Teardown</h3>
+          <p>
+            A product analysis examining user experience, customer needs,
+            product flows and opportunities for improvement.
+          </p>
+          <span class="tag">Product Thinking</span>
+          <span class="tag">UX Analysis</span>
+          <p style="margin-top:16px">Detailed analysis to be added.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white-section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-intro">Tools and capabilities I have worked with or am developing.</p>
+      <div class="skills">
+        <span class="skill">Product Requirements (PRDs)</span>
+        <span class="skill">User Stories</span>
+        <span class="skill">Acceptance Criteria</span>
+        <span class="skill">Jira</span>
+        <span class="skill">Figma</span>
+        <span class="skill">Agile / Scrum</span>
+        <span class="skill">Google Analytics</span>
+        <span class="skill">Shopify</span>
+        <span class="skill">Netcore</span>
+        <span class="skill">Campaign Analytics</span>
+        <span class="skill">User Journey Mapping</span>
+        <span class="skill">Prioritisation</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let's connect</h2>
+        <p>
+          I'm interested in Product Management opportunities, learning
+          from product teams and solving meaningful customer problems.
+        </p>
+        <p style="margin-top:18px">
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/neha-pm-ai/" target="_blank" rel="noopener">
+            linkedin.com/in/neha-pm-ai
+          </a>
+        </p>
+        <p style="margin-top:8px">
+          Resume: Add your PDF to this portfolio and link it here once uploaded.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Neha | Associate Product Manager Portfolio
+</footer>
+
+</body>
+</html>
+
